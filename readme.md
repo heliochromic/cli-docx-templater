@@ -22,7 +22,7 @@ pip install -r requirements.txt
 ### Command Line
 
 ```bash
-python src/docx_templater/cli.py --template template.docx --csv data.csv --outdir ./output --filename-pattern "report_{id}.docx"
+python src/docx_templater/cli.py --template samples/template.docx --csv samples/data.csv --outdir ./output --filename-pattern "report_{id}.docx"
 ```
 
 ### Arguments
