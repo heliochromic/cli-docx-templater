@@ -19,17 +19,20 @@ class DocxTemplater:
         with zipfile.ZipFile(self.docx_path, 'r') as docx_zip:
             with zipfile.ZipFile(self.zip_buffer, 'w', zipfile.ZIP_DEFLATED) as output_zip:
                 xml_content = None
+                original_xml_content = None
                 for item in docx_zip.infolist():
                     data = docx_zip.read(item.filename)
 
                     if item.filename == 'word/document.xml':
+                        original_xml_content = data.decode('utf-8')
                         xml_content = self._process_xml_content(
-                            data.decode('utf-8'), replacements)
+                            original_xml_content, replacements)
                         data = xml_content.encode('utf-8')
 
                     output_zip.writestr(item, data)
 
-        variables = self._get_variables(xml_content) if xml_content else set()
+        variables = self._get_variables(
+            original_xml_content) if original_xml_content else set()
         return self.zip_buffer.getvalue(), variables
 
     def _get_variables(self, xml_content: str) -> Set[str]:
@@ -161,8 +164,10 @@ class DocxTemplater:
                     last_run['original_text'] = ""
 
 
-def template_docx(input_path: str, output_dir: str, output_path: str, replacements: Dict[str, Any]) -> Set[str]:
-    os.makedirs(output_dir, exist_ok=True)
+def template_docx(input_path: str, output_path: str, replacements: Dict[str, Any]) -> Set[str]:
+    output_dir = os.path.dirname(output_path)
+    if output_dir:
+        os.makedirs(output_dir, exist_ok=True)
 
     templater = DocxTemplater(input_path)
     result, variables = templater.process_template(replacements)

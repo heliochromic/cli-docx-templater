@@ -16,10 +16,10 @@ def generate(csv: str, template: str, outdir: str, filename_pattern: str):
         row_dict = row.to_dict()
 
         filename = filename_pattern.format(**row_dict)
-        output_path = os.path.join(outdir, filename)
 
         row_variables = template_docx(
-            template, output_path, filename, row_dict)
+            template, f'{outdir}/{filename}', row_dict)
+
         variables.update(row_variables)
     intersection = variables.difference(columns)
 
