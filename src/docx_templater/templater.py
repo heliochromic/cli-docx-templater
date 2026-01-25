@@ -12,7 +12,7 @@ class DocxTemplater:
         self.zip_buffer = BytesIO()
         self.patterns = [
             r'\{\{\s*([^}]+?)\s*\}\}',
-            r'\{\s*([^}]+?)\s*\}'
+            r'(?<!\{)\{\s*([^{}]+?)\s*\}(?!\})'
         ]
 
     def process_template(self, replacements: Dict[str, Any]) -> Tuple[bytes, Set[str]]:

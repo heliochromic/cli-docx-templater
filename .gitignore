@@ -174,4 +174,9 @@ poetry.toml
 pyrightconfig.json
 .DS_Store
 /output
+/samples
+
+pyproject.toml
+uv.lock
+.python-version
 # End of https://www.toptal.com/developers/gitignore/api/python
